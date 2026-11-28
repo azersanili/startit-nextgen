@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>START IT Təqaüd Proqramı</title>
+<meta name="description" content="START IT təqaüd proqramı: 6 İT istiqaməti üzrə kurs haqqının 40%, 60% və ya 100%-i qarşılanır. Onlayn müraciət edin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: düz, ümidverici, ciddi — təqaüd elanı, reklam yox
+   IDEA: hesabat qapağı — "kurs haqqının nə qədəri qarşılanır" böyük sütunlarla
+   PICTURE: 40 / 60 / 100 faiz sütunları, kənara qədər uzanan START IT yaşılı kütlə
+   COLOUR and TYPE: ağ, qara, START IT yaşılı #30d667 + firuzəyi #09c199; Inter Tight + Inter (Ə/ə dəstəyi)
+   LAYOUT: başlıq + sütunlar, istiqamətlər, mərhələlər, sakit bir sütunda forma */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1310);--ink:light-dark(#1f2433,#eef4f0);--mute:light-dark(#5d6475,#a9b5ae);--line:light-dark(#e6e1de,#33292500);--line2:light-dark(#e2e8e4,#26332c);--acc:#30d667;--acc2:light-dark(#09c199,#2fe0b5);--acci:light-dark(#14883f,#4be382);--onacc:#06240f;--bad:light-dark(#c62828,#ff7a70);--card:light-dark(#f2f8f4,#141d18);--field:light-dark(#ffffff,#111a15);--ok:#30d667}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Arial,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.02em}h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.015em}h3{font-size:24px}
+p{margin:0}a{color:inherit}[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line2)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);max-width:none}
+.logo{font-family:"Inter Tight",Arial,sans-serif;font-weight:800;font-size:24px;text-decoration:none}
+.logo b{color:var(--acci)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--acc);color:var(--onacc);font:700 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tier:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:end;padding-bottom:0}
+.hero .lead{font-size:19px;color:var(--mute);max-width:34em;margin:20px 0 28px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:clamp(36px,5vw,80px)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:-48px;margin-bottom:clamp(36px,5vw,80px);font-size:15px;color:var(--mute)}
+.facts b{color:var(--ink)}
+.bars{display:flex;align-items:flex-end;gap:clamp(10px,2vw,20px);height:clamp(300px,42vw,500px);margin-right:calc(-1*max(5vw,16px))}
+.bar{flex:1;background:var(--acc);border-radius:6px 6px 0 0;position:relative;display:flex;flex-direction:column;justify-content:flex-start;padding:16px;color:var(--onacc);transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.bar:nth-child(1){height:40%;background:light-dark(#c3f3d2,#1d5a33);animation-delay:.05s}.bar:nth-child(2){height:60%;background:light-dark(#7ee6a3,#2a8f50);animation-delay:.15s}.bar:nth-child(3){height:100%;border-radius:6px 0 0 0;animation-delay:.25s}
+.bar .n{font:800 clamp(36px,5vw,64px)/1 "Inter Tight",Arial,sans-serif}
+.bar .t{font-size:14px;font-weight:600;margin-top:6px}
+.bar:nth-child(1),.bar:nth-child(2){color:light-dark(#06240f,#eafff0)}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.bar{animation:none}html{scroll-behavior:auto}}
+/* sections */
+.dark{background:light-dark(#1f2433,#141d18);color:#eef4f0}
+.dark .mute{color:#aab3c2}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:32px}
+.sec-head p{max-width:38em;color:var(--mute)}
+.dark .sec-head p{color:#aab3c2}
+.dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#3a4152;border:2px solid #3a4152}
+.dir{background:light-dark(#1f2433,#141d18);padding:22px 20px 26px;display:flex;flex-direction:column;gap:10px}
+.dir .num{font:800 44px/1 "Inter Tight",Arial,sans-serif;color:var(--acc)}
+.dir p{font-size:15px;color:#c3cad6}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tcard{border-top:6px solid var(--acc);background:var(--card);padding:24px;display:flex;flex-direction:column;gap:10px}
+.tcard .pct{color:var(--acci);font:800 56px/1 "Inter Tight",Arial,sans-serif}
+.tcard ul{margin:4px 0 0;padding-left:18px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{border-top:2px solid var(--ink);padding-top:14px;counter-increment:s}
+.steps li::before{content:counter(s);display:block;font:800 32px/1 "Inter Tight",Arial,sans-serif;color:var(--acci);margin-bottom:8px}
+.steps p{color:var(--mute);font-size:15px;margin-top:6px}
+/* form */
+.formband{background:var(--card)}
+.formgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.side p{color:var(--mute);margin-top:14px}
+.side .note{margin-top:24px;padding:16px;border-left:4px solid var(--acc);background:var(--bg);font-size:15px;color:var(--ink)}
+form{background:var(--bg);padding:clamp(20px,3vw,36px);border-radius:8px;display:grid;gap:20px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:20px}
+legend{font:800 22px "Inter Tight",Arial,sans-serif;margin-bottom:4px;padding:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.req::after{content:" *";color:var(--acci)}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid light-dark(#c9d1cc,#34443b);border-radius:6px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.hint{font-weight:400;font-size:13px;color:var(--mute)}
+.err input,.err select,.err textarea{border-color:var(--bad)}
+.err .msg{display:block}
+.msg{display:none;color:var(--bad);font-size:13px;font-weight:500}
+.tierpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tier{position:relative;border:1.5px solid light-dark(#c9d1cc,#34443b);border-radius:6px;padding:12px;cursor:pointer;display:grid;gap:2px;font-weight:500;min-height:64px}
+.tier input{position:absolute;opacity:0;inset:0;cursor:pointer;min-height:0}
+.tier b{font:800 26px/1 "Inter Tight",Arial,sans-serif}
+.tier span{font-size:13px;color:var(--mute)}
+.tier:has(input:checked){border-color:var(--acc);background:light-dark(#ebfbf0,#10291a);box-shadow:inset 0 0 0 1px var(--acc)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:22px;height:22px;min-height:0;margin-top:2px;accent-color:var(--acc);flex:none}
+.count{justify-self:end;font-size:13px;color:var(--mute);font-weight:400}
+.submit{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.submit .btn{min-width:200px}
+.btn[disabled]{opacity:.6;cursor:progress}
+.done{display:none;text-align:center;padding:48px 20px;background:var(--bg);border-radius:8px}
+.done.show{display:block}
+.done .tick{width:72px;height:72px;border-radius:50%;background:var(--ok);color:var(--onacc);display:grid;place-items:center;margin:0 auto 18px;font-size:36px}
+.done p{color:var(--mute);margin:12px auto 0;max-width:30em}
+.faq details{border-bottom:1px solid var(--line2);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;list-style-position:outside}
+.faq details p{color:var(--mute);margin-top:10px;max-width:60em}
+footer{border-top:1px solid var(--line2)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;font-size:15px;color:var(--mute)}
+@media(max-width:980px){.dirs{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero,.formgrid{grid-template-columns:minmax(0,1fr)}.bars{height:280px;margin-left:0}.hero .cta{margin-bottom:24px}.facts{margin-top:0;margin-bottom:28px}.tiers{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row,.tierpick{grid-template-columns:minmax(0,1fr)}.dirs{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}nav .btn{min-height:44px;padding:0 16px;font-size:15px}.bars{height:220px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">START <b>IT</b></a>
+  <a class="btn" href="#muraciet">Müraciət et</a>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+  <div>
+    <h1>İT öyrənmək istəyirsən, amma imkanın yoxdur? Kurs haqqını biz qarşılayaq.</h1>
+    <p class="lead">START IT təqaüd proqramı 6 istiqamət üzrə kurs haqqının 40%, 60% və ya tam 100%-ni qarşılayır. Müraciət pulsuzdur və onlayn 5 dəqiqə çəkir.</p>
+    <div class="cta">
+      <a class="btn" href="#muraciet">Təqaüdə müraciət et</a>
+      <a class="btn ghost" href="#istiqametler">İstiqamətlərə bax</a>
+    </div>
+  </div>
+  <div class="bars" role="img" aria-label="Təqaüd səviyyələri: kurs haqqının 40%, 60% və 100%-i">
+    <div class="bar"><span class="n">40%</span><span class="t">qismən</span></div>
+    <div class="bar"><span class="n">60%</span><span class="t">geniş</span></div>
+    <div class="bar"><span class="n">100%</span><span class="t">tam təqaüd</span></div>
+  </div>
+</div></header>
+<div class="band" style="padding-top:0;padding-bottom:0"><div class="wrap facts">
+  <span><b>6</b> istiqamət</span><span><b>3</b> təqaüd səviyyəsi</span><span>Son müraciət: <b id="deadline"></b></span><span>Dərslər: Caspian Plaza, Bakı</span>
+</div></div>
+
+<section class="band dark" id="istiqametler"><div class="wrap">
+  <div class="sec-head">
+    <h2>6 istiqamət</h2>
+    <p>Sıfırdan başlayanlar üçün. Hər istiqamət praktiki layihələr və real tapşırıqlar üzərində qurulub.</p>
+  </div>
+  <div class="dirs" id="dirs"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sec-head">
+    <h2>Təqaüd səviyyələri</h2>
+    <p>Səviyyəni maddi vəziyyətiniz, motivasiyanız, imtahan və müsahibənin nəticəsi əsasında komissiya müəyyən edir.</p>
+  </div>
+  <div class="tiers">
+    <div class="tcard"><span class="pct">40%</span><h3>Qismən təqaüd</h3><p>Kurs haqqının 40%-i qarşılanır, qalan 60%-i siz ödəyirsiniz.</p></div>
+    <div class="tcard"><span class="pct">60%</span><h3>Geniş təqaüd</h3><p>Kurs haqqının 60%-i qarşılanır, siz yalnız 40%-ni ödəyirsiniz.</p></div>
+    <div class="tcard"><span class="pct">100%</span><h3>Tam təqaüd</h3><p>Kurs tamamilə pulsuzdur. Maddi imkanı ən məhdud və motivasiyası ən yüksək namizədlər üçün.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Necə işləyir</h2></div>
+  <ol class="steps">
+    <li><h3>Müraciət</h3><p>Aşağıdakı formanı doldurun və göndərin.</p></li>
+    <li><h3>Baxılma</h3><p>Komissiya müraciətinizi və motivasiyanızı qiymətləndirir.</p></li>
+    <li><h3>Müsahibə və imtahan</h3><p>Seçilən namizədlər qısa imtahan verir və müsahibədən keçir.</p></li>
+    <li><h3>Nəticə</h3><p>Təqaüd səviyyəsi telefon və e-poçtla bildirilir.</p></li>
+  </ol>
+</div></section>
+
+<section class="band formband" id="muraciet"><div class="wrap formgrid">
+  <div class="side">
+    <h2>Müraciət forması</h2>
+    <p>Bütün məlumatlar yalnız təqaüd komissiyası tərəfindən baxılır və üçüncü şəxslərə verilmir.</p>
+    <p class="note">Səmimi yazın. Motivasiya məktubu qərarda ən mühüm hissədir: niyə İT, niyə indi və bu kurs həyatınızda nəyi dəyişəcək.</p>
+  </div>
+
+  <div>
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>Şəxsi məlumatlar</legend>
+      <label><span class="req">Ad və soyad</span><input id="ad" name="ad" autocomplete="name" required><span class="msg">Ad və soyadınızı yazın.</span></label>
+      <div class="row">
+        <label><span class="req">Telefon</span><input id="telefon" name="telefon" type="tel" inputmode="tel" placeholder="+994 50 000 00 00" autocomplete="tel" required><span class="msg">Düzgün telefon nömrəsi yazın.</span></label>
+        <label><span class="req">E-poçt</span><input id="email" name="email" type="email" autocomplete="email" required><span class="msg">Düzgün e-poçt ünvanı yazın.</span></label>
+      </div>
+      <div class="row">
+        <label><span class="req">Yaş</span><input id="yas" name="yas" type="number" min="12" max="70" inputmode="numeric" required><span class="msg">Yaşınızı yazın.</span></label>
+        <label><span class="req">Şəhər / rayon</span><input id="seher" name="seher" autocomplete="address-level2" required><span class="msg">Yaşadığınız yeri yazın.</span></label>
+      </div>
+      <label><span class="req">Hazırkı məşğuliyyət</span>
+        <select id="status" name="status" required>
+          <option value="">Seçin</option>
+          <option>Məktəbli</option><option>Tələbə</option><option>İşləyirəm</option><option>İşsizəm / iş axtarıram</option><option>Digər</option>
+        </select><span class="msg">Birini seçin.</span></label>
+      <label id="yerwrap" hidden><span class="req" id="yerlabel">Oxuduğunuz yer</span><span class="hint" id="yerhint"></span>
+        <input id="oxuyer" name="oxuyer" autocomplete="organization"><span class="msg">Oxuduğunuz yeri yazın.</span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Təqaüd</legend>
+      <label><span class="req">İstiqamət</span>
+        <select id="istiqamet" name="istiqamet" required><option value="">İstiqamət seçin</option></select><span class="msg">İstiqamət seçin.</span></label>
+      <label><span class="req">İT bilik səviyyəniz</span>
+        <select id="bilik" name="bilik" required>
+          <option value="">Seçin</option>
+          <option>Sıfırdan başlayıram</option><option>Bir az özüm öyrənmişəm</option><option>Əvvəl kurs keçmişəm</option>
+        </select><span class="msg">Birini seçin.</span></label>
+      <label><span class="req">Motivasiya məktubu</span><span class="hint">Niyə İT və niyə bu istiqamət? Ən azı 150 simvol.</span>
+        <textarea id="motivasiya" name="motivasiya" maxlength="2000" style="min-height:170px" required></textarea>
+        <span class="count" id="mcount">0 / 150</span><span class="msg">Ən azı 150 simvol yazın.</span></label>
+      <label><span>Bizi haradan eşitdiniz?</span>
+        <select id="menbe" name="menbe"><option value="">Seçin</option><option>Instagram</option><option>Facebook</option><option>Dost / tanış</option><option>Məktəb / universitet</option><option>Digər</option></select></label>
+    </fieldset>
+
+    <label class="check" id="razwrap"><input type="checkbox" id="raziliq"><span>Məlumatların doğru olduğunu təsdiq edirəm və onların təqaüd komissiyası tərəfindən emalına razıyam.<span class="msg">Davam etmək üçün təsdiq edin.</span></span></label>
+
+    <div class="submit">
+      <button class="btn" type="submit" id="send">Müraciəti göndər</button>
+      <span class="hint" id="status-line"></span>
+    </div>
+  </form>
+
+  <div class="done" id="done" role="status" aria-live="polite">
+    <div class="tick">✓</div>
+    <h3>Müraciətiniz qəbul edildi</h3>
+    <p>Təşəkkür edirik! Komissiya müraciətinizə baxdıqdan sonra sizinlə telefon və ya e-poçt vasitəsilə əlaqə saxlayacaq.</p>
+  </div>
+  </div>
+</div></section>
+
+<section class="band faq"><div class="wrap">
+  <div class="sec-head"><h2>Tez-tez verilən suallar</h2></div>
+  <details><summary>Müraciət ödənişlidir?</summary><p>Xeyr, müraciət tamamilə pulsuzdur.</p></details>
+  <details><summary>Bir neçə istiqamətə müraciət edə bilərəmmi?</summary><p>Hər namizəd bir istiqamət seçir. Ən çox maraq göstərdiyiniz istiqaməti seçin.</p></details>
+  <details><summary>Dərslər harada keçirilir?</summary><p>Dərslər Bakıda, Caspian Plaza biznes mərkəzindəki START IT ofisində keçirilir.</p></details>
+  <details><summary>Nəticəni nə vaxt öyrənəcəyəm?</summary><p>Müraciət müddəti bitdikdən sonra bütün namizədlərə telefon və ya e-poçtla cavab veriləcək.</p></details>
+</div></section>
+
+<footer class="band" style="padding-block:32px"><div class="wrap">
+  <span><b style="color:var(--ink)">START IT</b> · Caspian Plaza, Bakı</span>
+  <span>+994 55 200 89 39 · hello@itstart.az · Instagram: <a href="https://instagram.com/startit.az">@startit.az</a></span>
+</div></footer>
+
+<iframe name="gf_hidden" id="gf_hidden" title="gf" style="display:none"></iframe>
+
+<script>
+{
+/* ================== QURAŞDIRMA (yalnız bu hissəni dəyişin) ==================
+   1) Google Formda eyni sualları yaradın (istiqamət və səviyyə üçün "Multiple choice",
+      variantların mətni aşağıdakılarla HƏRFİ-HƏRFİNƏ eyni olmalıdır).
+   2) Formun linkindən ID-ni götürün: https://docs.google.com/forms/d/e/<FORM_ID>/viewform
+   3) Formda ⋮ → "Get pre-filled link" → hər suala nümunə yazın → "Get link".
+      Linkdəki entry.123456789 nömrələrini aşağıya yazın.
+   mode: "silent"  → cavab birbaşa Google Forma düşür, istifadəçi səhifədən çıxmır (tövsiyə)
+         "redirect"→ doldurulmuş Google Form açılır, istifadəçi orada "Submit" basır */
+const CONFIG = {
+  formId: "",                     // məsələn: "1FAIpQLSc...."
+  mode: "silent",
+  deadline: "20 dekabr 2026",
+  entries: {
+    ad: "", telefon: "", email: "", yas: "", seher: "", status: "", oxuyer: "",   // oxuyer = oxuduğu yer və ya iş yeri
+    istiqamet: "", bilik: "", motivasiya: "", menbe: ""
+  }
+};
+const DIRS = [
+  ["Full Stack veb proqramlaşdırma","Frontend və backend: veb saytların və tətbiqlərin başdan sona qurulması."],
+  ["Data Analitika","Verilənlərin toplanması, təhlili və vizuallaşdırılması ilə qərarlara dəstək."],
+  ["Project Management","Layihələrin planlaşdırılması, komandanın idarə edilməsi və işin vaxtında təhvili."],
+  ["Help Desk və İT dəstək","Kompüter, şəbəkə və istifadəçi dəstəyi: İT-yə ən sürətli giriş yolu."],
+  ["Rəqəmsal bacarıqlar","Gündəlik iş və təhsil üçün lazım olan əsas kompüter və onlayn alət bacarıqları."],
+  ["AI Engineering","Süni intellekt modelləri ilə işləmək və AI əsaslı həllər qurmaq."]
+];
+/* ========================================================================== */
+
+const $ = id => document.getElementById(id);
+$('deadline').textContent = CONFIG.deadline;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('dirs').innerHTML = DIRS.map((d,i)=>`<div class="dir"><span class="num">0${i+1}</span><h3>${esc(d[0])}</h3><p>${esc(d[1])}</p></div>`).join('');
+$('istiqamet').insertAdjacentHTML('beforeend', DIRS.map(d=>`<option>${esc(d[0])}</option>`).join(''));
+
+const f = $('f');
+const studying = () => ['Məktəbli','Tələbə','İşləyirəm'].includes($('status').value);
+const YER = {
+  'Məktəbli': ['Oxuduğunuz məktəb və sinif','Məsələn: Bakı, 132 nömrəli məktəb, 10-cu sinif','Oxuduğunuz yeri yazın.'],
+  'Tələbə': ['Oxuduğunuz universitet / kollec və ixtisas','Məsələn: ADNSU, Kompüter mühəndisliyi, 2-ci kurs','Oxuduğunuz yeri yazın.'],
+  'İşləyirəm': ['İş yeriniz və vəzifəniz','Məsələn: ABC MMC, satış meneceri','İş yerinizi yazın.']
+};
+function syncYer(){
+  const st = $('status').value, on = studying();
+  $('yerwrap').hidden = !on;
+  if (!on) { $('oxuyer').value = ''; $('yerwrap').classList.remove('err'); return; }
+  const y = YER[st];
+  $('yerlabel').textContent = y[0]; $('yerhint').textContent = y[1];
+  $('yerwrap').querySelector('.msg').textContent = y[2];
+}
+$('status').addEventListener('change', syncYer);
+const fieldsOf = () => {
+  const v = {}; ['ad','telefon','email','yas','seher','status','oxuyer','istiqamet','bilik','motivasiya','menbe'].forEach(k=>v[k]=$(k).value.trim());
+  return v;
+};
+const mark = (el, bad) => { el.classList.toggle('err', bad); return bad; };
+
+$('motivasiya').addEventListener('input', e => { $('mcount').textContent = e.target.value.trim().length + ' / 150'; });
+
+// qaralama: səhifə yenilənsə məlumat itməsin
+const KEY = 'startit-teqaud-draft';
+try { const d = JSON.parse(localStorage.getItem(KEY) || '{}');
+  Object.entries(d).forEach(([k,val])=>{ if($(k)) $(k).value=val; });
+  $('mcount').textContent = $('motivasiya').value.trim().length + ' / 150';
+} catch(e){}
+syncYer();
+f.addEventListener('input', () => { try { localStorage.setItem(KEY, JSON.stringify(fieldsOf())); } catch(e){} });
+
+function validate(v){
+  let bad = false, first = null;
+  const chk = (id, cond) => { const w = $(id).closest('label'); if (mark(w, cond)) { bad = true; first = first || $(id); } };
+  chk('ad', v.ad.length < 3);
+  chk('telefon', v.telefon.replace(/\D/g,'').length < 9);
+  chk('email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email));
+  chk('yas', !(+v.yas >= 12 && +v.yas <= 70));
+  chk('seher', !v.seher); chk('status', !v.status);
+  if (studying()) chk('oxuyer', v.oxuyer.length < 2); chk('istiqamet', !v.istiqamet); chk('bilik', !v.bilik);
+  chk('motivasiya', v.motivasiya.length < 150);
+  if (mark($('razwrap'), !$('raziliq').checked)) { bad = true; first = first || $('raziliq'); }
+  if (first) first.focus({preventScroll:false});
+  return !bad;
+}
+
+function finish(){
+  try { localStorage.removeItem(KEY); } catch(e){}
+  f.style.display = 'none'; $('done').classList.add('show');
+  $('done').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+
+if (!CONFIG.formId) {
+  const b = $('send'); b.disabled = true; b.style.cursor = 'not-allowed'; b.textContent = 'Müraciət qəbulu tezliklə başlayır';
+  $('status-line').textContent = 'Formanı doldurub saxlaya bilərsiniz, qəbul açılan kimi göndərə biləcəksiniz.';
+}
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  const v = fieldsOf();
+  if (!validate(v)) { $('status-line').textContent = 'Qırmızı ilə qeyd olunan sahələri yoxlayın.'; return; }
+  $('status-line').textContent = '';
+  if (!CONFIG.formId) return; // forma qoşulmayıb — göndərmə bağlıdır
+  const pairs = Object.entries(CONFIG.entries).filter(([k,id]) => id && v[k] !== '');
+  if (CONFIG.mode === 'redirect') {
+    const q = pairs.map(([k,id]) => 'entry.' + id + '=' + encodeURIComponent(v[k])).join('&');
+    location.href = `https://docs.google.com/forms/d/e/${CONFIG.formId}/viewform?usp=pp_url&${q}`;
+    return;
+  }
+  // silent: gizli forma ilə birbaşa Google Forma göndərilir
+  const btn = $('send'); btn.disabled = true; btn.textContent = 'Göndərilir…';
+  const g = document.createElement('form');
+  g.action = `https://docs.google.com/forms/d/e/${CONFIG.formId}/formResponse`;
+  g.method = 'POST'; g.target = 'gf_hidden'; g.style.display = 'none';
+  pairs.forEach(([k,id]) => { const i = document.createElement('input'); i.type='hidden'; i.name='entry.'+id; i.value=v[k]; g.appendChild(i); });
+  document.body.appendChild(g);
+  let ok = false;
+  $('gf_hidden').addEventListener('load', () => { if (!ok) { ok = true; finish(); } }, {once:true});
+  setTimeout(() => { if (!ok) { ok = true; finish(); } }, 4000);
+  g.submit();
+});
+}
+</script>
+</body>
+</html>
