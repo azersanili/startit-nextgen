@@ -179,7 +179,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
         <label><span class="req">E-poçt</span><input id="email" name="email" type="email" autocomplete="email" required><span class="msg">Düzgün e-poçt ünvanı yazın.</span></label>
       </div>
       <div class="row">
-        <label><span class="req">Yaş</span><input id="yas" name="yas" type="number" min="12" max="70" inputmode="numeric" required><span class="msg">Yaşınızı yazın.</span></label>
+        <label><span class="req">Yaş</span><input id="yas" name="yas" type="number" min="15" max="70" inputmode="numeric" required><span class="msg">Yaş 15–70 arasında olmalıdır.</span></label>
         <label><span class="req">Şəhər / rayon</span><input id="seher" name="seher" autocomplete="address-level2" required><span class="msg">Yaşadığınız yeri yazın.</span></label>
       </div>
       <label><span class="req">Hazırkı məşğuliyyət</span>
@@ -313,7 +313,7 @@ function validate(v){
   chk('ad', v.ad.length < 3);
   chk('telefon', v.telefon.replace(/\D/g,'').length < 9);
   chk('email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email));
-  chk('yas', !(+v.yas >= 12 && +v.yas <= 70));
+  chk('yas', !(+v.yas >= 15 && +v.yas <= 70));
   chk('seher', !v.seher); chk('status', !v.status);
   if (studying()) chk('oxuyer', v.oxuyer.length < 2); chk('istiqamet', !v.istiqamet); chk('bilik', !v.bilik);
   chk('motivasiya', v.motivasiya.length < 150);
